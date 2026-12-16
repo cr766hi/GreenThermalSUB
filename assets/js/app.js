@@ -40,6 +40,7 @@
   const pageKicker = document.getElementById('pageKicker');
 
   function goToPage(pageId) {
+    if (!pageId) return;
     const trigger = navItems.find(function (item) { return item.dataset.page === pageId; });
     if (!trigger) return;
 

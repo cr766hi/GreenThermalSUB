@@ -10,7 +10,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hubot-sans/wght.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans/wght.css">
   <link rel="stylesheet" href="assets/css/style.css">
-  <link rel="stylesheet" href="assets/css/simulasi.css">
+  <link rel="stylesheet" href="assets/css/latar.css">
 </head>
 <body>
 <a class="skip-link" href="#konten">Lewati ke konten</a>
@@ -29,7 +29,7 @@
       </svg>
     </div>
 
-    <a class="brand" href="#dasbor" data-nav="m1" aria-label="Green-Thermal Monitoring Surabaya Timur">
+    <a class="brand" href="#latar-belakang" data-nav="m0" aria-label="Green-Thermal Monitoring Surabaya Timur">
       <span class="brand-mark" aria-hidden="true">
         <svg viewBox="0 0 44 44">
           <defs>
@@ -53,7 +53,11 @@
 
     <p class="nav-label">Menu utama</p>
     <nav class="nav" aria-label="Menu aplikasi">
-      <button class="nav-item is-active" type="button" data-page="m1" data-title="Dasbor" data-kicker="Ringkasan kondisi" aria-current="page">
+      <button class="nav-item is-active" type="button" data-page="m0" data-title="Latar Belakang" data-kicker="Mengapa sistem ini ada" aria-current="page">
+        <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 6.4C9.8 4.8 6.6 4.2 3 4.9v13.2c3.6-.7 6.8-.1 9 1.5 2.2-1.6 5.4-2.2 9-1.5V4.9c-3.6-.7-6.8-.1-9 1.5Z"/><path d="M12 6.4v13.2"/></svg></span>
+        <span class="nav-text">Latar Belakang</span>
+      </button>
+      <button class="nav-item" type="button" data-page="m1" data-title="Dasbor" data-kicker="Ringkasan kondisi">
         <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span>
         <span class="nav-text">Dasbor</span>
       </button>
@@ -73,11 +77,11 @@
         <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 6h9M19 6h1M4 12h2M12 12h8M4 18h6M16 18h4"/><circle cx="16" cy="6" r="2.2"/><circle cx="9" cy="12" r="2.2"/><circle cx="13" cy="18" r="2.2"/></svg></span>
         <span class="nav-text">Pengaturan</span>
       </button>
-      <button class="nav-item nav-item--game" type="button" data-page="m6" data-title="Simulasi" data-kicker="Game edukatif">
+      <a class="nav-item nav-item--game" href="simulator.html" title="Buka game Simulasi Sejuk Timur">
         <span class="nav-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4l-.6 4.2a2.6 2.6 0 0 1-4.6 1.2L14.5 16h-5l-1.3 1.4a2.6 2.6 0 0 1-4.6-1.2L3 12a4 4 0 0 1 4-4Z"/><path d="M8 11v3M6.5 12.5h3M15.5 12h.01M17.5 13.5h.01"/></svg></span>
         <span class="nav-text">Simulasi</span>
         <span class="nav-badge">Game</span>
-      </button>
+      </a>
     </nav>
 
     <div class="sidebar-foot">
@@ -98,8 +102,8 @@
   <div class="main">
     <header class="topbar">
       <div class="topbar-heading">
-        <span class="topbar-kicker" id="pageKicker">Ringkasan kondisi</span>
-        <h1 id="pageTitle">Dasbor</h1>
+        <span class="topbar-kicker" id="pageKicker">Mengapa sistem ini ada</span>
+        <h1 id="pageTitle">Latar Belakang</h1>
       </div>
       <div class="topbar-right">
         <span class="system-chip">
@@ -116,8 +120,356 @@
 
     <main class="content" id="konten">
 
+      <!-- ==================== m0: LATAR BELAKANG ==================== -->
+      <section class="page page--latar is-active" id="m0" aria-label="Latar Belakang">
+        <div class="lb-hero">
+          <div class="lb-hero-grain" aria-hidden="true"></div>
+
+          <div class="lb-hero-copy">
+            <span class="lb-eyebrow"><i aria-hidden="true"></i>Latar belakang · Mengapa Green-Thermal</span>
+            <h2 class="lb-hero-title">Surabaya hijau<br><span class="lb-hero-title-soft">di atas kertas,</span><br><span class="lb-hero-title-hot">panas di lapangan</span></h2>
+            <p class="lb-hero-sub">RTH kota <strong>22%</strong> (melampaui target nasional <strong>20%</strong>), tetapi warga Surabaya Timur tetap kepanasan.</p>
+            <div class="lb-hero-actions">
+              <button class="lb-btn lb-btn--light" type="button" data-nav="m1">
+                Lihat dasbor
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </button>
+              <a class="lb-btn lb-btn--ghost" href="simulator.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>
+                Main simulasi
+              </a>
+            </div>
+            <p class="lb-scroll-cue"><span class="lb-scroll-mouse" aria-hidden="true"><i></i></span>Gulir untuk melihat kenyataannya</p>
+          </div>
+
+          <div class="lb-hero-art" aria-hidden="true">
+            <div class="lb-art-halo"></div>
+            <div class="lb-paper-card">
+              <span class="lb-art-tag">Di atas kertas</span>
+              <svg class="lb-paper-map" viewBox="0 0 320 180" aria-hidden="true">
+                <rect width="320" height="180" rx="18" fill="#f8f6ec"/>
+                <path d="M30 118C34 76 62 54 96 60s68 30 64 62-50 40-84 32S26 148 30 118Z" fill="#cfe9d8"/>
+                <path d="M164 74c4-32 40-48 70-42s60 28 56 58-40 38-72 32-58-22-54-48Z" fill="#b9e1cb"/>
+                <path d="M132 143c8-18 34-26 58-20s38 22 32 36-38 16-60 10-36-16-30-26Z" fill="#dcefe3"/>
+                <g fill="none" stroke="#9dcbb3" stroke-width="2" stroke-linecap="round" opacity=".7">
+                  <path d="M24 36h66M24 48h44M222 146h64M244 158h42"/>
+                  <path d="M66 92c18-12 44-10 60 2s24 26 14 40"/>
+                </g>
+                <g fill="#227a58"><circle cx="102" cy="98" r="4"/><circle cx="206" cy="92" r="4"/><circle cx="182" cy="146" r="3"/></g>
+              </svg>
+              <div class="lb-paper-value"><strong>22%</strong><span>RTH kota</span></div>
+              <span class="lb-paper-target"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.2 2.5 2.5 4.9-5.2"/></svg>Melampaui target 20%</span>
+            </div>
+
+            <div class="lb-heat-card">
+              <span class="lb-art-tag lb-art-tag--hot">Di lapangan · Humidex siang</span>
+              <div class="lb-heat-main"><strong>43,02</strong><span class="lb-heat-pill">Tidak nyaman</span></div>
+              <span class="lb-heat-place">Kecamatan Gubeng</span>
+              <div class="lb-heat-thermo" aria-hidden="true"><i style="height:78%"></i><b></b></div>
+              <p class="lb-heat-note">Angka kota yang hijau tidak selalu terasa hijau di jalan.</p>
+            </div>
+
+            <svg class="lb-hero-skyline" viewBox="0 0 520 150" aria-hidden="true">
+              <g fill="#071c15" opacity=".35">
+                <path d="M0 150V96h34V78h26v18h18v34h22V70h30v26h20v18h24V56h34v40h18v22h25V88h30v30h20V64h28v38h22v18h24V92h30v58Z"/>
+                <path d="M54 78V66h8v12M204 56v-8h10v8M378 64V50h8v14" stroke="#071c15" stroke-width="4"/>
+              </g>
+              <g fill="#f0a33a" opacity=".55"><rect x="232" y="98" width="5" height="7"/><rect x="244" y="112" width="5" height="7"/><rect x="420" y="118" width="5" height="7"/><rect x="440" y="106" width="5" height="7"/><rect x="86" y="104" width="5" height="7"/></g>
+            </svg>
+            <div class="lb-art-orbit lb-art-orbit--1"></div>
+            <div class="lb-art-orbit lb-art-orbit--2"></div>
+          </div>
+        </div>
+
+        <section class="lb-section lb-density" aria-labelledby="lbDensityTitle" data-lb-reveal>
+          <div class="lb-sec-head">
+            <span class="lb-sec-no">01 · Skala kota</span>
+            <div>
+              <h3 id="lbDensityTitle">Kota yang padat, panas yang menumpuk</h3>
+              <p class="lb-lead">Surabaya bukan kota kosong. Jutaan orang berbagi ruang, dan kepadatan membuat panas sulit dilepas — terutama di kawasan permukiman yang rapat.</p>
+            </div>
+          </div>
+
+          <div class="lb-density-grid">
+            <article class="lb-stat-card">
+              <span class="lb-label">Penduduk Kota Surabaya (2025)</span>
+              <div class="lb-stat-number"><strong data-lb-count="3008760">3.008.760</strong><span>jiwa</span></div>
+              <p>Setiap jiwa membutuhkan ruang tinggal, ruang gerak, dan ruang hijau yang sejuk.</p>
+              <div class="lb-dot-grid" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+              </div>
+            </article>
+
+            <article class="lb-stat-card lb-stat-card--dark">
+              <span class="lb-label">Kepadatan rata-rata</span>
+              <div class="lb-stat-number"><strong data-lb-count="8995">8.995</strong><span>jiwa/km²</span></div>
+              <p>Rata-rata kota menyembunyikan perbedaan antarkecamatan. Di beberapa titik, angkanya jauh lebih tinggi.</p>
+              <div class="lb-density-strip" aria-hidden="true">
+                <span>1 km²</span>
+                <i><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b><b></b></i>
+              </div>
+            </article>
+          </div>
+
+          <p class="lb-pullquote">Angka rata-rata kota terlihat baik. <strong>Yang tidak terlihat adalah warga yang menanggung panasnya.</strong></p>
+        </section>
+
+        <section class="lb-section lb-ice-section" aria-labelledby="lbIceTitle">
+          <div class="lb-sec-head">
+            <span class="lb-sec-no">02 · Model gunung es</span>
+            <div>
+              <h3 id="lbIceTitle">Yang terlihat di laporan, yang terasa di jalan</h3>
+              <p class="lb-lead">Proposal memakai <em>Iceberg Model</em>: capaian kota berada di permukaan, sementara kekurangan RTH publik di Surabaya Timur tersembunyi di bawahnya.</p>
+            </div>
+          </div>
+
+          <div class="lb-ice-scrolly" id="lbIceScrolly">
+            <div class="lb-ice-copy">
+              <article class="lb-ice-step is-active" data-lb-step="0">
+                <span class="lb-step-label">Di permukaan</span>
+                <h4>RTH kota 22%</h4>
+                <p>Angka kota melampaui target nasional 20%. Di atas kertas, Surabaya tampak hijau dan berhasil.</p>
+              </article>
+              <article class="lb-ice-step" data-lb-step="1">
+                <span class="lb-step-label">Di bawah air</span>
+                <h4>RTH publik Surabaya Timur hanya 1,07 km²</h4>
+                <p>Dari kebutuhan 19,59 km², ruang hijau publik yang benar-benar tersedia jauh lebih kecil.</p>
+              </article>
+              <article class="lb-ice-step" data-lb-step="2">
+                <span class="lb-step-label">Selisihnya</span>
+                <h4>±18,5 km² ruang hijau yang tidak tersedia</h4>
+                <p>Warga tetap merasakan panas di permukiman padat, meskipun angka rata-rata kota terlihat memenuhi target.</p>
+              </article>
+            </div>
+
+            <div class="lb-ice-stage-col">
+              <div class="lb-ice-stage" id="lbIceStage" style="--ice:0" role="img" aria-label="Ilustrasi gunung es: di permukaan RTH kota 22%, di bawah permukaan RTH publik Surabaya Timur 1,07 kilometer persegi dari kebutuhan 19,59 kilometer persegi, selisih sekitar 18,5 kilometer persegi.">
+                <svg class="lb-ice-svg" viewBox="0 0 600 520" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lbSkyGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f5f7ec"/><stop offset="1" stop-color="#e5f2e9"/></linearGradient>
+                    <linearGradient id="lbSeaGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b9ded2"/><stop offset=".55" stop-color="#6eac9c"/><stop offset="1" stop-color="#356f67"/></linearGradient>
+                    <linearGradient id="lbTipGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#dff4e8"/><stop offset="1" stop-color="#a9d5c4"/></linearGradient>
+                    <linearGradient id="lbUnderGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c4e8da"/><stop offset=".55" stop-color="#82bda9"/><stop offset="1" stop-color="#4c8d7d"/></linearGradient>
+                    <radialGradient id="lbSunGrad"><stop offset="0" stop-color="#ffd28a"/><stop offset=".6" stop-color="#f6b45c" stop-opacity=".38"/><stop offset="1" stop-color="#f6b45c" stop-opacity="0"/></radialGradient>
+                    <clipPath id="lbSeaClip"><rect x="0" y="238" width="600" height="282"/></clipPath>
+                    <filter id="lbIceShadow" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#0b2a20" flood-opacity=".18"/></filter>
+                  </defs>
+                  <rect width="600" height="520" fill="url(#lbSkyGrad)"/>
+                  <circle cx="470" cy="92" r="76" fill="url(#lbSunGrad)"/>
+                  <g fill="none" stroke="#bad8c9" stroke-width="1.4" opacity=".7">
+                    <path d="M-10 40C66 16 136 58 212 38S362 8 448 32s110 12 162 0"/>
+                    <path d="M-10 62C72 38 142 80 218 60S368 30 454 54s110 10 162-2"/>
+                  </g>
+                  <path d="M0 238h600v282H0Z" fill="url(#lbSeaGrad)"/>
+                  <g class="lb-sea-waves" fill="none" stroke="#dff5ea" stroke-width="1.5" opacity=".35">
+                    <path d="M-20 282C64 266 118 298 198 282s136-24 214-8 148 18 216 4"/>
+                    <path d="M-20 348C64 332 118 364 198 348s136-24 214-8 148 18 216 4"/>
+                    <path d="M-20 430C64 414 118 446 198 430s136-24 214-8 148 18 216 4"/>
+                  </g>
+                  <g clip-path="url(#lbSeaClip)">
+                    <g class="lb-ice-under-group" filter="url(#lbIceShadow)">
+                      <path d="M248 236 226 292 252 342 232 398 278 470 342 500 406 462 426 402 398 338 422 286 372 236Z" fill="url(#lbUnderGrad)"/>
+                      <path d="M282 240 274 316 308 354 288 438 334 472 350 390 384 326 356 246Z" fill="#ffffff" opacity=".14"/>
+                      <path d="M322 240 336 304 314 362 336 424 368 390 382 318 360 244Z" fill="#1f5d4c" opacity=".13"/>
+                    </g>
+                  </g>
+                  <g class="lb-ice-tip-group" filter="url(#lbIceShadow)">
+                    <path d="M264 238 282 196 312 140 338 182 354 238Z" fill="url(#lbTipGrad)"/>
+                    <path d="M312 140 302 196 282 238 264 238 282 196Z" fill="#ffffff" opacity=".7"/>
+                    <path d="M312 140 338 182 354 238 330 238 318 196Z" fill="#8fc9b5" opacity=".35"/>
+                  </g>
+                  <line x1="0" y1="238" x2="600" y2="238" stroke="#ffffff" stroke-width="2" stroke-dasharray="7 7" opacity=".8"/>
+                  <g fill="none" stroke="#eaf8f0" stroke-width="1.2" opacity=".45">
+                    <path d="M28 288h16M28 346h16M28 404h16M28 462h16"/>
+                  </g>
+                </svg>
+
+                <span class="lb-stage-kicker">Iceberg Model · ilustrasi</span>
+                <span class="lb-stage-meter"><b id="lbIceCount">01</b><span>/ 03</span></span>
+
+                <div class="lb-tip-tag"><small>Di permukaan</small><strong>RTH kota 22%</strong></div>
+                <div class="lb-under-tag">
+                  <small>Di bawah permukaan</small>
+                  <strong>1,07 km²</strong>
+                  <span>RTH publik tersedia</span>
+                  <div class="lb-under-row"><span>Kebutuhan</span><b>19,59 km²</b></div>
+                  <div class="lb-under-row"><span>Selisih</span><b>±18,5 km²</b></div>
+                </div>
+
+                <div class="lb-ice-progress" aria-hidden="true"><i id="lbIceProgress"></i></div>
+                <span class="lb-waterline-label">Garis air · RTH publik</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lb-ice-compare" data-lb-reveal>
+            <div class="lb-compare-copy">
+              <span class="lb-sec-no lb-sec-no--small">Kalau skalanya disamakan</span>
+              <h4>1,07 km² tersedia.<br>19,59 km² dibutuhkan.</h4>
+              <p>Batang di samping memakai skala yang sama. Selisihnya sekitar <strong>±18,5 km²</strong> ruang hijau publik.</p>
+            </div>
+            <div class="lb-bars" id="lbCompare">
+              <div class="lb-bar-row">
+                <div class="lb-bar-label"><span>RTH publik tersedia</span><b>1,07 km²</b></div>
+                <div class="lb-bar-track"><i class="lb-bar-fill lb-bar-fill--have" style="--bar:5.46%"></i></div>
+              </div>
+              <div class="lb-bar-row">
+                <div class="lb-bar-label"><span>Kebutuhan RTH publik</span><b>19,59 km²</b></div>
+                <div class="lb-bar-track"><i class="lb-bar-fill lb-bar-fill--need" style="--bar:100%"></i></div>
+              </div>
+              <div class="lb-bar-foot"><span>0</span><span>19,59 km²</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lb-section lb-districts" aria-labelledby="lbDistrictTitle" data-lb-reveal>
+          <div class="lb-sec-head">
+            <span class="lb-sec-no">03 · Tiga kecamatan</span>
+            <div>
+              <h3 id="lbDistrictTitle">Satu kota, tiga beban panas yang berbeda</h3>
+              <p class="lb-lead">Kepadatan dan Humidex siang tidak tersebar merata. Perbedaan inilah yang hilang ketika kita hanya melihat rata-rata kota.</p>
+            </div>
+          </div>
+
+          <div class="lb-district-grid">
+            <article class="lb-district lb-district--red">
+              <div class="lb-district-top"><span class="lb-district-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 9v7.5"/></svg></span><span class="lb-heat-tag">Humidex tertinggi</span></div>
+              <h4>Gubeng</h4>
+              <dl class="lb-district-stats">
+                <div><dt>Kepadatan</dt><dd>16.757 <small>jiwa/km²</small></dd></div>
+                <div><dt>Humidex siang</dt><dd class="lb-humidex-value">43,02</dd></div>
+              </dl>
+              <div class="lb-mini-track" aria-hidden="true"><i style="width:66.2%"></i></div>
+            </article>
+
+            <article class="lb-district lb-district--orange">
+              <div class="lb-district-top"><span class="lb-district-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V9M10 20V4M16 20v-7M22 20H2"/></svg></span><span class="lb-heat-tag">Terpadat</span></div>
+              <h4>Tambaksari</h4>
+              <dl class="lb-district-stats">
+                <div><dt>Kepadatan</dt><dd>25.309 <small>jiwa/km²</small></dd></div>
+                <div><dt>Humidex siang</dt><dd class="lb-humidex-value">42,13</dd></div>
+              </dl>
+              <div class="lb-mini-track" aria-hidden="true"><i style="width:100%"></i></div>
+            </article>
+
+            <article class="lb-district lb-district--yellow">
+              <div class="lb-district-top"><span class="lb-district-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C7 9 13 5 20 4c0 8-4 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></svg></span><span class="lb-heat-tag">Paling rendah</span></div>
+              <h4>Mulyorejo</h4>
+              <dl class="lb-district-stats">
+                <div><dt>Kepadatan</dt><dd>5.079 <small>jiwa/km²</small></dd></div>
+                <div><dt>Humidex siang</dt><dd class="lb-humidex-value">41,83</dd></div>
+              </dl>
+              <div class="lb-mini-track" aria-hidden="true"><i style="width:20.1%"></i></div>
+            </article>
+          </div>
+
+          <div class="lb-humidex-scale">
+            <div class="lb-scale-head">
+              <strong>Skala Humidex</strong>
+              <span>40–45: tidak nyaman <i></i> &gt;45: sangat tidak nyaman</span>
+            </div>
+            <div class="lb-scale-track" aria-hidden="true">
+              <i class="lb-scale-warm"></i>
+              <i class="lb-scale-hot"></i>
+              <b class="lb-scale-dot lb-scale-dot--1"></b>
+              <b class="lb-scale-dot lb-scale-dot--2"></b>
+              <b class="lb-scale-dot lb-scale-dot--3"></b>
+            </div>
+            <p>Nilai siang ketiga kecamatan berada pada rentang <strong>tidak nyaman</strong> (41,83–43,02). Semakin tinggi nilainya, semakin dekat ke kondisi <strong>sangat tidak nyaman</strong>.</p>
+            <p class="lb-source">Sumber Humidex: Rafly dkk. (2024), pengukuran 14–21 Sep 2021.</p>
+          </div>
+        </section>
+
+        <section class="lb-section lb-causes" aria-labelledby="lbCauseTitle" data-lb-reveal>
+          <div class="lb-sec-head">
+            <span class="lb-sec-no">04 · Akar masalah</span>
+            <div>
+              <h3 id="lbCauseTitle">Bukan hanya soal kurang pohon</h3>
+              <p class="lb-lead">Ada tiga lapisan masalah yang membuat angka hijau tidak otomatis menjadi kenyamanan di lapangan. Klik kartu untuk membaliknya.</p>
+            </div>
+          </div>
+
+          <div class="lb-cause-grid">
+            <button class="lb-flip" type="button" aria-pressed="false" aria-label="Buka akar masalah 1: perencanaan berbasis target agregat kota">
+              <span class="lb-flip-inner">
+                <span class="lb-flip-side lb-flip-front">
+                  <span class="lb-cause-no">01</span>
+                  <span class="lb-cause-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+                  <span class="lb-cause-label">Perencanaan</span>
+                  <strong>Berbasis target agregat kota</strong>
+                  <span class="lb-front-copy">Capaian 22% dihitung untuk seluruh kota, bukan per wilayah.</span>
+                  <span class="lb-flip-hint">Klik untuk membuka <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 5v5h5"/></svg></span>
+                </span>
+                <span class="lb-flip-side lb-flip-back">
+                  <span class="lb-back-kicker">Akar masalah 01</span>
+                  <strong>Target kota menutupi ketimpangan wilayah</strong>
+                  <span class="lb-back-copy">Capaian 22% dihitung untuk seluruh kota. Kekurangan RTH publik di wilayah padat seperti Surabaya Timur mudah tersembunyi di balik rata-rata.</span>
+                  <span class="lb-flip-hint">Klik untuk kembali</span>
+                </span>
+              </span>
+            </button>
+
+            <button class="lb-flip" type="button" aria-pressed="false" aria-label="Buka akar masalah 2: data per kecamatan belum terintegrasi dan pemantauan masih manual">
+              <span class="lb-flip-inner">
+                <span class="lb-flip-side lb-flip-front">
+                  <span class="lb-cause-no">02</span>
+                  <span class="lb-cause-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="7" ry="3"/><path d="M5 5v7c0 1.7 3.1 3 7 3s7-1.3 7-3V5"/><path d="M5 12v7c0 1.7 3.1 3 7 3s7-1.3 7-3v-7"/></svg></span>
+                  <span class="lb-cause-label">Data</span>
+                  <strong>Belum terintegrasi, masih manual</strong>
+                  <span class="lb-front-copy">Humidex, kepadatan, dan RTH tersebar di sumber berbeda.</span>
+                  <span class="lb-flip-hint">Klik untuk membuka <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 5v5h5"/></svg></span>
+                </span>
+                <span class="lb-flip-side lb-flip-back">
+                  <span class="lb-back-kicker">Akar masalah 02</span>
+                  <strong>Kondisi lapangan terlambat terlihat</strong>
+                  <span class="lb-back-copy">Humidex, kepadatan, dan RTH tersebar di sumber yang berbeda. Pemantauan manual membuat perubahan panas sulit dibandingkan antarkecamatan dan antarwaktu.</span>
+                  <span class="lb-flip-hint">Klik untuk kembali</span>
+                </span>
+              </span>
+            </button>
+
+            <button class="lb-flip" type="button" aria-pressed="false" aria-label="Buka akar masalah 3: tata kelola antar-OPD terfragmentasi">
+              <span class="lb-flip-inner">
+                <span class="lb-flip-side lb-flip-front">
+                  <span class="lb-cause-no">03</span>
+                  <span class="lb-cause-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M8.2 7.2 11 15.8M15.8 7.2 13 15.8M8.5 6h7"/></svg></span>
+                  <span class="lb-cause-label">Tata kelola</span>
+                  <strong>Antar-OPD terfragmentasi</strong>
+                  <span class="lb-front-copy">Wewenang RTH, permukiman, dan layanan publik ada di OPD berbeda.</span>
+                  <span class="lb-flip-hint">Klik untuk membuka <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 5v5h5"/></svg></span>
+                </span>
+                <span class="lb-flip-side lb-flip-back">
+                  <span class="lb-back-kicker">Akar masalah 03</span>
+                  <strong>Respons panas tidak berjalan sebagai satu sistem</strong>
+                  <span class="lb-back-copy">Wewenang RTH, permukiman, drainase, dan layanan kesehatan berada di OPD berbeda. Tanpa data dan prioritas bersama, tindakan di lapangan mudah terpisah-pisah.</span>
+                  <span class="lb-flip-hint">Klik untuk kembali</span>
+                </span>
+              </span>
+            </button>
+          </div>
+        </section>
+
+        <section class="lb-closing" aria-labelledby="lbClosingTitle" data-lb-reveal>
+          <div class="lb-closing-art" aria-hidden="true">
+            <span></span><span></span><span></span>
+            <svg viewBox="0 0 260 260"><path d="M213 49C143 52 97 88 101 138c2 28 24 45 52 45 55 0 87-56 60-134Z" fill="#227a58" opacity=".5"/><path d="M54 214C74 142 130 102 206 88" fill="none" stroke="#95d8b6" stroke-width="7" stroke-linecap="round" opacity=".5"/><path d="M54 214c22-46 64-78 120-94" fill="none" stroke="#dff3e8" stroke-width="3" stroke-linecap="round" opacity=".6"/></svg>
+          </div>
+          <span class="lb-eyebrow lb-eyebrow--closing"><i aria-hidden="true"></i>Penutup</span>
+          <h3 id="lbClosingTitle">Karena itu kami membangun <span>Green-Thermal Monitoring</span></h3>
+          <p>Untuk melihat panas dan RTH pada skala kecamatan, mengirim peringatan saat ambang terlampaui, dan membantu menentukan prioritas ruang hijau dengan aturan yang sama.</p>
+          <div class="lb-closing-actions">
+            <button class="lb-btn lb-btn--light" type="button" data-nav="m1">Lihat dasbor<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+            <a class="lb-btn lb-btn--ghost" href="simulator.html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>Main simulasi</a>
+          </div>
+          <div class="lb-honesty">
+            <span class="lb-honesty-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
+            <p><strong>Catatan kejujuran:</strong> Hubungan RTH dengan Humidex tergolong lemah (korelasi NDVI–Humidex −0,310), jadi RTH adalah salah satu faktor, bukan satu-satunya.</p>
+          </div>
+        </section>
+      </section>
+
       <!-- ==================== m1: DASBOR ==================== -->
-      <section class="page is-active" id="m1" aria-label="Dasbor">
+      <section class="page" id="m1" aria-label="Dasbor">
         <div class="banner">
           <span class="banner-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg></span>
           <p>MOCKUP rancangan antarmuka — angka pada tampilan ini adalah data ilustrasi, kecuali Humidex siang dan kepadatan penduduk (lihat catatan di bawah tabel).</p>
@@ -620,332 +972,6 @@ Authorization: Bearer &lt;token&gt;   (TLS 1.2+)
         </div>
       </section>
 
-      <!-- ==================== m6: SIMULASI ==================== -->
-      <section class="page" id="m6" aria-label="Simulasi">
-        <div class="banner banner--sim">
-          <span class="banner-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v5.5L5.2 17a2.6 2.6 0 0 0 2.3 4h9a2.6 2.6 0 0 0 2.3-4L14 8.5V3"/><path d="M8 15h8"/></svg></span>
-          <p>Simulasi ilustrasi, bukan hasil pengukuran.</p>
-          <span class="banner-tag banner-tag--game">Game edukatif</span>
-        </div>
-
-        <div class="game-shell" id="gameShell">
-          <!-- Layar mulai -->
-          <div class="game-start" id="gameStart">
-            <div class="start-art" aria-hidden="true">
-              <svg viewBox="0 0 620 420" preserveAspectRatio="xMidYMid slice">
-                <defs>
-                  <radialGradient id="gsGlow" cx="70%" cy="25%" r="70%"><stop offset="0" stop-color="#3fa77c" stop-opacity=".55"/><stop offset="1" stop-color="#3fa77c" stop-opacity="0"/></radialGradient>
-                  <linearGradient id="gsLeaf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#a9e6c2"/><stop offset="1" stop-color="#4cae80"/></linearGradient>
-                </defs>
-                <rect width="620" height="420" fill="url(#gsGlow)"/>
-                <g fill="none" stroke="#b9ecd0" stroke-width="1.4" opacity=".22">
-                  <path d="M-20 340 C90 280 170 350 280 300 S480 220 650 270"/>
-                  <path d="M-20 376 C100 316 180 384 292 336 S490 258 660 304"/>
-                  <path d="M-20 412 C110 352 190 418 304 372 S500 294 670 338"/>
-                  <circle cx="500" cy="84" r="66"/><circle cx="500" cy="84" r="104"/>
-                </g>
-                <!-- Ilustrasi peta & gateway -->
-                <g transform="translate(62 86)">
-                  <path d="M22 126 C26 70 86 42 156 50 C226 58 274 98 262 158 C250 216 186 244 116 234 C50 224 14 186 22 126Z" fill="#1c5c43" opacity=".9"/>
-                  <path d="M248 96 C260 44 326 22 398 34 C466 46 516 88 504 148 C492 204 424 222 354 212 C292 202 240 158 248 96Z" fill="#237a58" opacity=".95"/>
-                  <path d="M140 260 C172 220 250 210 328 222 C400 234 458 260 450 296 C442 330 364 342 280 336 C196 330 122 300 140 260Z" fill="#2f9a70" opacity=".9"/>
-                  <g fill="none" stroke="#dff3e8" stroke-width="1.6" opacity=".28">
-                    <path d="M54 128 C60 92 104 72 154 78 C202 84 238 110 230 152"/>
-                    <path d="M282 104 C292 70 338 52 392 62 C440 70 474 98 468 140"/>
-                  </g>
-                  <!-- Gateway menara -->
-                  <g transform="translate(250 136)">
-                    <circle r="34" fill="#0b2a20" opacity=".35"/>
-                    <circle r="25" fill="#f4fbf7"/>
-                    <path d="M0 -14 10 10H-10L0 -14Z" fill="#154a37"/>
-                    <path d="M0 -8v20M-7 12h14" stroke="#154a37" stroke-width="2.6" stroke-linecap="round"/>
-                    <path d="M-15 -12a21 21 0 0 1 30 0M-21 -20a30 30 0 0 1 42 0" fill="none" stroke="#f0b94a" stroke-width="2.8" stroke-linecap="round"/>
-                    <circle cy="-14" r="3.4" fill="#f0a33a"/>
-                  </g>
-                  <g fill="#f4fbf7">
-                    <circle cx="92" cy="128" r="5"/><circle cx="182" cy="172" r="5"/><circle cx="340" cy="96" r="5"/><circle cx="430" cy="128" r="5"/><circle cx="300" cy="286" r="5"/><circle cx="376" cy="298" r="5"/>
-                  </g>
-                  <g fill="none" stroke="#f0b94a" stroke-width="2" opacity=".8">
-                    <circle cx="92" cy="128" r="11"/><circle cx="340" cy="96" r="11"/><circle cx="376" cy="298" r="11"/>
-                  </g>
-                </g>
-                <!-- Daun dekoratif -->
-                <g transform="translate(520 320) rotate(-18)">
-                  <path d="M0 44C-6 22-2 4 24-10 28 14 22 34 0 44Z" fill="url(#gsLeaf)" opacity=".9"/>
-                  <path d="M2 40C8 24 14 12 22-4" fill="none" stroke="#0b2a20" stroke-width="1.6" opacity=".35"/>
-                </g>
-                <g transform="translate(70 52) rotate(24)">
-                  <path d="M0 30C-4 15-1 3 16-7 19 10 15 23 0 30Z" fill="url(#gsLeaf)" opacity=".65"/>
-                </g>
-              </svg>
-            </div>
-
-            <div class="start-copy">
-              <span class="game-eyebrow"><i></i>Game edukatif · 3 ronde</span>
-              <h2>Jadi Operator DLH</h2>
-              <p class="start-lead">Ambil alih ruang kendali Green-Thermal. Pasang gateway, kalibrasi peringatan, dan tentukan prioritas RTH dalam tiga ronde singkat.</p>
-
-              <div class="start-steps">
-                <div class="start-step">
-                  <span class="step-no">01</span>
-                  <span><b>Pasang Gateway</b><small>Jaga PDR tetap ≥ 95% di permukiman padat.</small></span>
-                </div>
-                <div class="start-step">
-                  <span class="step-no">02</span>
-                  <span><b>Atur Ambang Peringatan</b><small>Tangkap panas ekstrem tanpa memicu kelelahan peringatan.</small></span>
-                </div>
-                <div class="start-step">
-                  <span class="step-no">03</span>
-                  <span><b>Tentukan Prioritas RTH</b><small>Urutkan kecamatan sesuai aturan penandaan.</small></span>
-                </div>
-              </div>
-
-              <div class="start-actions">
-                <button class="btn-game btn-game--primary btn-game--lg" type="button" id="gameStartBtn">
-                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5-11-6.5Z"/></svg>Mulai
-                </button>
-                <span class="start-score">Skor maksimal <b>100</b></span>
-              </div>
-              <p class="start-disclaimer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>Simulasi ilustrasi, bukan hasil pengukuran.</p>
-            </div>
-          </div>
-
-          <!-- Layar permainan -->
-          <div class="game-play" id="gamePlay" hidden>
-            <div class="game-bar">
-              <div class="game-progress" aria-label="Kemajuan permainan">
-                <div class="gp-step is-active" data-step="1"><span class="gp-no">1</span><span class="gp-copy"><small>Ronde 1</small><b>Pasang Gateway</b></span></div>
-                <i class="gp-line" aria-hidden="true"></i>
-                <div class="gp-step" data-step="2"><span class="gp-no">2</span><span class="gp-copy"><small>Ronde 2</small><b>Atur Ambang Peringatan</b></span></div>
-                <i class="gp-line" aria-hidden="true"></i>
-                <div class="gp-step" data-step="3"><span class="gp-no">3</span><span class="gp-copy"><small>Ronde 3</small><b>Tentukan Prioritas RTH</b></span></div>
-              </div>
-              <div class="game-bar-right">
-                <div class="score-chip"><small>Skor</small><b id="gameScore">0</b><span>/ 100</span></div>
-                <button class="btn-game btn-game--ghost-dark" type="button" id="gameResetBtn" title="Ulangi dari Ronde 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 5v5h5"/></svg>Ulangi</button>
-              </div>
-            </div>
-
-            <!-- ---------- RONDE 1 ---------- -->
-            <div class="round-panel" id="round1">
-              <div class="round-intro">
-                <div>
-                  <span class="round-chip">Ronde 1 · Pasang Gateway</span>
-                  <h2>Jangkau 30 node sensor dari permukiman padat</h2>
-                  <p>Klik peta untuk menaruh gateway (3–4 gateway), lalu geser untuk memindahkannya. Zona bangunan padat meredam sinyal LoRa.</p>
-                </div>
-                <div class="risk-callout">
-                  <span class="risk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 21V8l6-4v17M10 21V9l9-5v17M2 21h20"/><path d="M14 11h2M14 15h2M6 11h1M6 15h1"/></svg></span>
-                  <span><small>Risiko utama</small><b>Sinyal LoRa lemah di permukiman padat</b></span>
-                </div>
-              </div>
-
-              <div class="r1-grid">
-                <div class="sim-map-card">
-                  <div class="sim-map-top">
-                    <span class="map-hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="7"/></svg>Klik untuk menaruh · geser untuk memindahkan</span>
-                    <span class="map-scale">Peta skematik · bukan skala</span>
-                  </div>
-                  <div class="sim-map-wrap">
-                    <svg id="gwMap" viewBox="0 0 640 400" role="application" aria-label="Peta penempatan gateway LoRaWAN. Klik untuk menaruh gateway, geser gateway untuk memindahkan." tabindex="0"></svg>
-                  </div>
-                  <div class="sim-legend">
-                    <span><i class="s-dot s-dot--ok"></i>Node terhubung</span>
-                    <span><i class="s-dot s-dot--weak"></i>Sinyal lemah</span>
-                    <span><i class="s-dot s-dot--lost"></i>Tidak terhubung</span>
-                    <span><i class="s-zone"></i>Zona penghalang bangunan</span>
-                    <span><i class="s-gw"><svg viewBox="0 0 24 24"><path d="M12 4 18 20H6L12 4Z"/><path d="M12 10v10"/></svg></i>Gateway</span>
-                  </div>
-                </div>
-
-                <aside class="inspector" aria-label="Panel hasil pemasangan gateway">
-                  <div class="pdr-gauge" id="pdrGauge">
-                    <div class="gauge-ring">
-                      <svg viewBox="0 0 120 120" aria-hidden="true">
-                        <circle class="gauge-track" cx="60" cy="60" r="50"/>
-                        <circle class="gauge-value" id="pdrRing" cx="60" cy="60" r="50"/>
-                      </svg>
-                      <div class="gauge-center"><b id="pdrValue">0,0%</b><small>PDR total</small></div>
-                    </div>
-                    <div class="gauge-meta">
-                      <span class="target-badge" id="pdrTarget"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4.5"/></svg>Target ≥ 95%</span>
-                      <span class="gauge-count" id="pdrCount">0 dari 30 node terhubung</span>
-                    </div>
-                  </div>
-
-                  <div class="inspector-block">
-                    <div class="ib-head"><h4>Gateway terpasang</h4><span id="gwCount">0 / 4</span></div>
-                    <div class="gw-pips" id="gwPips" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                    <div class="gw-list" id="gwList"><span class="gw-empty">Belum ada gateway. Klik area peta untuk mulai.</span></div>
-                    <p class="ib-hint" id="gwHint">Minimal 3 gateway untuk melanjutkan.</p>
-                  </div>
-
-                  <div class="formula-box">
-                    <small>Model sinyal sederhana</small>
-                    <p>Kualitas = 100 − jarak/185 × 100 − 26 × zona penghalang. Node terhubung jika kualitas ≥ 11.</p>
-                  </div>
-
-                  <button class="btn-game btn-game--primary btn-game--block" type="button" id="r1NextBtn" disabled>Kunci &amp; lanjut ke Ronde 2<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-                </aside>
-              </div>
-            </div>
-
-            <!-- ---------- RONDE 2 ---------- -->
-            <div class="round-panel" id="round2" hidden>
-              <div class="round-intro">
-                <div>
-                  <span class="round-chip">Ronde 2 · Atur Ambang Peringatan</span>
-                  <h2>Setel ambang untuk satu hari di Kecamatan Gubeng</h2>
-                  <p>Atur ambang Humidex dan durasi berturut-turut. Peringatan dikirim saat kondisi terpenuhi, lalu diulang tiap 15 menit selama Humidex masih di atas ambang.</p>
-                </div>
-                <div class="day-strip" aria-label="Data Humidex siang kecamatan">
-                  <div class="day-chip is-active"><small>Gubeng · disimulasikan</small><b>43,02</b></div>
-                  <div class="day-chip"><small>Tambaksari</small><b>42,13</b></div>
-                  <div class="day-chip"><small>Mulyorejo</small><b>41,83</b></div>
-                </div>
-              </div>
-
-              <div class="r2-grid">
-                <div class="r2-chart-card">
-                  <div class="r2-chart-head">
-                    <div><small>Simulasi 06.00–18.00 WIB</small><h4>Kurva Humidex harian — Kecamatan Gubeng</h4></div>
-                    <span class="peak-chip">Puncak 43,02 pukul 14.00</span>
-                  </div>
-                  <div class="r2-chart-wrap">
-                    <svg id="r2Chart" viewBox="0 0 620 330" role="img" aria-label="Kurva simulasi Humidex Kecamatan Gubeng pukul 06.00 sampai 18.00"></svg>
-                  </div>
-                  <div class="sim-legend r2-legend">
-                    <span><i class="s-line s-line--hot"></i>Humidex Gubeng</span>
-                    <span><i class="s-line s-line--dash"></i>Ambang pilihanmu</span>
-                    <span><i class="s-box s-box--alert"></i>Peringatan aktif</span>
-                    <span><i class="s-box s-box--extreme"></i>Panas ekstrem &gt; 42,5</span>
-                  </div>
-                </div>
-
-                <aside class="inspector inspector--r2" aria-label="Panel pengaturan ambang">
-                  <div class="slider-block">
-                    <div class="slider-head"><label for="r2Threshold">Ambang Humidex</label><output id="r2ThresholdOut">41,0</output></div>
-                    <input class="range" type="range" id="r2Threshold" min="38" max="45" step="0.5" value="41" aria-describedby="r2ThresholdScale">
-                    <div class="range-scale" id="r2ThresholdScale"><span>38</span><span>41</span><span>45</span></div>
-                  </div>
-                  <div class="slider-block">
-                    <div class="slider-head"><label for="r2Duration">Durasi berturut-turut</label><output id="r2DurationOut">3 jam</output></div>
-                    <input class="range range--green" type="range" id="r2Duration" min="1" max="5" step="1" value="3" aria-describedby="r2DurationScale">
-                    <div class="range-scale" id="r2DurationScale"><span>1 jam</span><span>3 jam</span><span>5 jam</span></div>
-                  </div>
-
-                  <div class="metric-grid">
-                    <div class="metric metric--wide">
-                      <span class="metric-ico metric-ico--green" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M21 3 10.5 13.5M21 3l-6.5 18-4-7.5L3 9.5 21 3Z"/></svg></span>
-                      <span class="metric-copy"><small>Peringatan terkirim</small><b><span id="r2Alerts">0</span> <em>pesan</em></b></span>
-                    </div>
-                    <div class="metric">
-                      <span class="metric-ico metric-ico--red" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 3.5 19h17L12 3Z"/><path d="M12 9v4M12 16.5h.01"/></svg></span>
-                      <span class="metric-copy"><small>Panas ekstrem terlewat</small><b><span id="r2Missed">0</span> <em>dari 1 kejadian</em></b></span>
-                    </div>
-                    <div class="metric metric--wide">
-                      <span class="metric-ico metric-ico--amber" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0"/><path d="M12 17l4-5"/><path d="M4 21h16"/></svg></span>
-                      <span class="metric-copy"><small>Kelelahan peringatan</small><b><span class="fatigue-badge" id="r2Fatigue">Rendah</span></b></span>
-                    </div>
-                    <div class="fatigue-meter" aria-hidden="true"><i></i><i></i><i></i><span id="r2FatigueNote">Peringatan aktif singkat</span></div>
-                  </div>
-
-                  <div class="insight-note">
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.2h5c0-.9.4-1.6 1.1-2.2A6 6 0 0 0 12 3Z"/></svg>
-                    <p><b>Aturan usulan:</b> Humidex &gt; 41 selama 3 jam berturut-turut. Ambang 41 berpotensi aktif hampir setiap hari sehingga perlu ambang bertingkat saat evaluasi.</p>
-                  </div>
-
-                  <button class="btn-game btn-game--primary btn-game--block" type="button" id="r2NextBtn">Kunci pengaturan &amp; lanjut<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-                </aside>
-              </div>
-            </div>
-
-            <!-- ---------- RONDE 3 ---------- -->
-            <div class="round-panel" id="round3" hidden>
-              <div class="round-intro">
-                <div>
-                  <span class="round-chip">Ronde 3 · Tentukan Prioritas RTH</span>
-                  <h2>Urutkan kecamatan dari Prioritas 1 hingga 3</h2>
-                  <p>Gunakan aturan penandaan: RTH publik &lt; 20% dan Humidex &gt; 41. Geser kartu atau gunakan tombol panah untuk mengubah urutan.</p>
-                </div>
-                <div class="rule-callout">
-                  <span class="risk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C7 9 13 5 20 4c0 8-4 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></svg></span>
-                  <span><small>Kunci peringkat</small><b>Kepadatan &amp; kekurangan RTH — Humidex hanya ambang</b></span>
-                </div>
-              </div>
-
-              <div class="r3-cards" id="r3Cards" aria-live="polite"></div>
-
-              <div class="r3-foot">
-                <div class="r3-note">
-                  <b>Aturan penandaan:</b> RTH publik &lt; 20% <i>dan</i> Humidex &gt; 41. Bila terpenuhi, urutan ditentukan oleh kepadatan dan besarnya kekurangan RTH (20% − RTH publik). Humidex tidak dipakai untuk mengurutkan.
-                </div>
-                <button class="btn-game btn-game--primary btn-game--lg" type="button" id="r3NextBtn">Kunci urutan &amp; lihat hasil<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
-              </div>
-            </div>
-          </div>
-
-          <!-- Layar akhir -->
-          <div class="game-final" id="gameFinal" hidden>
-            <div class="final-hero">
-              <div class="final-hero-copy">
-                <span class="game-eyebrow"><i></i>Simulasi selesai</span>
-                <h2 id="finalTitle">Operator DLH Sigap</h2>
-                <p id="finalLead">Tiga keputusan telah kamu ambil. Berikut ringkasan kerja shift singkatmu.</p>
-              </div>
-              <div class="final-score">
-                <div class="final-ring">
-                  <svg viewBox="0 0 140 140" aria-hidden="true">
-                    <circle class="final-ring-track" cx="70" cy="70" r="58"/>
-                    <circle class="final-ring-value" id="finalRing" cx="70" cy="70" r="58"/>
-                  </svg>
-                  <div class="final-ring-center"><small>Skor total</small><b><span id="finalScore">0</span><em>/ 100</em></b></div>
-                </div>
-              </div>
-              <svg class="final-art" viewBox="0 0 360 300" aria-hidden="true">
-                <g fill="none" stroke="#b9ecd0" stroke-width="1.4" opacity=".2">
-                  <path d="M-10 240 C70 190 150 250 230 210 S340 170 380 200"/>
-                  <path d="M-10 270 C80 222 160 280 240 242 S344 204 384 232"/>
-                </g>
-                <g transform="translate(214 54) rotate(18)">
-                  <path d="M0 150C-24 86-8 30 86-8 96 64 74 124 0 150Z" fill="#a9e6c2" opacity=".9"/>
-                  <path d="M6 138C22 88 44 48 78 6" fill="none" stroke="#0b2a20" stroke-width="4" opacity=".35" stroke-linecap="round"/>
-                </g>
-                <g transform="translate(302 152) rotate(-26)">
-                  <path d="M0 86C-14 50-5 17 50-5 56 37 43 72 0 86Z" fill="#5bbd90" opacity=".8"/>
-                </g>
-                <g transform="translate(156 182) rotate(-12)">
-                  <path d="M0 64C-10 37-4 13 38-4 42 28 32 54 0 64Z" fill="#dff3e8" opacity=".55"/>
-                </g>
-              </svg>
-            </div>
-
-            <div class="final-body">
-              <div class="final-summary" id="finalSummary"></div>
-              <div class="final-message">
-                <span class="final-message-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.4 2.9 8.3 7 10 4.1-1.7 7-5.6 7-10V6l-7-3Z"/><path d="m9 12 2.1 2.1L15.2 10"/></svg></span>
-                <div>
-                  <p class="final-quote">Sistem Green-Thermal melakukan ini secara otomatis dan terus-menerus</p>
-                  <p class="final-sub">Mulai dari menjaga jangkauan gateway, memantau pola Humidex tiap 15 menit, hingga menandai prioritas RTH berdasarkan aturan yang sama.</p>
-                </div>
-              </div>
-              <div class="final-actions">
-                <button class="btn-game btn-game--primary btn-game--lg" type="button" id="gameAgainBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.6-5.9"/><path d="M4 5v5h5"/></svg>Main lagi</button>
-                <button class="btn-game btn-game--ghost" type="button" id="finalDashboardBtn">Kembali ke Dasbor</button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Modal hasil tiap ronde -->
-        <div class="sim-modal" id="simModal" hidden>
-          <div class="sim-modal-backdrop" aria-hidden="true"></div>
-          <div class="sim-modal-card" role="dialog" aria-modal="true" aria-labelledby="simModalTitle" tabindex="-1">
-            <button class="sim-modal-close" type="button" id="simModalClose" aria-label="Tutup dialog" hidden>&times;</button>
-            <div id="simModalContent"></div>
-          </div>
-        </div>
-      </section>
 
     </main>
 
@@ -959,6 +985,6 @@ Authorization: Bearer &lt;token&gt;   (TLS 1.2+)
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="assets/js/app.js" defer></script>
-<script src="assets/js/simulasi.js" defer></script>
+<script src="assets/js/latar.js" defer></script>
 </body>
 </html>
