@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/hubot-sans/wght.css">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/mona-sans/wght.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/latar.css">
 </head>
@@ -517,7 +518,10 @@
             <article class="card map-card">
               <div class="card-head">
                 <h3>Peta skematik kondisi termal per kecamatan</h3>
-                <span class="soft-tag">3 kecamatan</span>
+                <div class="card-head-tools">
+                  <span class="soft-tag">3 kecamatan</span>
+                  <button class="btn btn--ghost" type="button" data-nav="m2">Peta interaktif</button>
+                </div>
               </div>
               <div class="thermal-map">
                 <svg viewBox="0 0 640 390" role="img" aria-labelledby="tmTitle tmDesc">
@@ -653,6 +657,79 @@
           <span class="banner-tag">Mockup</span>
         </div>
 
+        <div class="wrap">
+          <article class="card map-card map-card--geo">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">Peta lokasi</span>
+                <h3>Humidex per kecamatan — Surabaya Timur</h3>
+              </div>
+              <span class="soft-tag soft-tag--green">OpenStreetMap</span>
+            </div>
+
+            <div class="geo-map-wrap">
+              <div class="geo-map" id="humidexMap" role="region" aria-label="Peta interaktif lokasi Humidex tiga kecamatan di Surabaya Timur"></div>
+
+              <div class="geo-tools" aria-label="Lapisan peta">
+                <label class="geo-toggle"><input type="checkbox" id="geoLokasi" checked><span class="check-ui" aria-hidden="true"></span>Lokasi Humidex</label>
+                <label class="geo-toggle"><input type="checkbox" id="geoArea" checked><span class="check-ui" aria-hidden="true"></span>Area kecamatan</label>
+              </div>
+
+              <noscript>
+                <p class="geo-noscript">Peta interaktif membutuhkan JavaScript. Nilai Humidex ilustrasi: Gubeng 43,0; Tambaksari 42,1; Mulyorejo 41,8.</p>
+              </noscript>
+            </div>
+
+            <div class="map-legend" aria-label="Legenda peta">
+              <span><i class="swatch swatch--red"></i>Gubeng · 43,0</span>
+              <span><i class="swatch swatch--orange"></i>Tambaksari · 42,1</span>
+              <span><i class="swatch swatch--yellow"></i>Mulyorejo · 41,8</span>
+              <span class="legend-spacer"></span>
+              <span class="chart-unit">Gulir peta dinonaktifkan — gunakan tombol zoom</span>
+            </div>
+
+            <p class="note">Batas kecamatan dari <a href="https://satudata.surabaya.go.id" target="_blank" rel="noopener">Satu Data Surabaya (2026)</a>. Titik dan nilai Humidex masih ilustrasi, bukan lokasi atau pembacaan sensor aktual.</p>
+          </article>
+        </div>
+
+        <div class="wrap">
+          <article class="card map-card map-card--geo">
+            <div class="card-head">
+              <div>
+                <span class="eyebrow">Jaringan sensor</span>
+                <h3>Peta node sensor per kecamatan</h3>
+              </div>
+              <div class="geo-filter">
+                <label for="districtFilter">Kecamatan</label>
+                <select id="districtFilter">
+                  <option value="Gubeng">Gubeng</option>
+                  <option value="Tambaksari" selected>Tambaksari</option>
+                  <option value="Mulyorejo">Mulyorejo</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="geo-map-wrap">
+              <div class="geo-map geo-map--sensor" id="sensorMap" role="region" aria-label="Peta interaktif sebaran node sensor per kecamatan"></div>
+
+              <div class="geo-tools" aria-label="Lapisan peta node sensor">
+                <label class="geo-toggle"><input type="checkbox" id="sensorNodeToggle" checked><span class="check-ui" aria-hidden="true"></span>Node sensor</label>
+                <label class="geo-toggle"><input type="checkbox" id="sensorAreaToggle" checked><span class="check-ui" aria-hidden="true"></span>Batas kecamatan</label>
+              </div>
+            </div>
+
+            <div class="map-legend" aria-label="Legenda node sensor">
+              <span><i class="swatch swatch--online"></i>Online</span>
+              <span><i class="swatch swatch--alarm"></i>Alarm</span>
+              <span><i class="swatch swatch--low"></i>Baterai rendah</span>
+              <span class="legend-spacer"></span>
+              <span class="chart-unit">Klik area kecamatan untuk memfilter</span>
+            </div>
+
+            <p class="note">Sebaran dan nilai node sensor masih ilustrasi. Warna area mengikuti nilai Humidex kecamatan.</p>
+          </article>
+        </div>
+
         <div class="wrap grid-chart">
           <article class="card chart-card">
             <div class="card-head card-head--stack">
@@ -723,12 +800,34 @@
           <div class="stack">
             <article class="card">
               <div class="card-head">
-                <h3>Node sensor di Tambaksari</h3>
-                <span class="soft-tag">5 node</span>
+                <h3>Ringkasan <span id="sensorDistrictName">Tambaksari</span></h3>
+                <span class="soft-tag" id="sensorNodeCount">5 node</span>
+              </div>
+              <div class="geo-stats">
+                <div class="geo-stat">
+                  <span class="geo-stat-v" id="statHumidex">42,1</span>
+                  <span class="geo-stat-l">Humidex kecamatan</span>
+                </div>
+                <div class="geo-stat">
+                  <span class="geo-stat-v geo-stat-v--green" id="statOnline">5 / 5</span>
+                  <span class="geo-stat-l">Node online</span>
+                </div>
+                <div class="geo-stat">
+                  <span class="geo-stat-v geo-stat-v--red" id="statAlerts">2</span>
+                  <span class="geo-stat-l">Perlu tindakan</span>
+                </div>
+              </div>
+              <p class="note">Pilih kecamatan lewat daftar di peta atau klik langsung area kecamatan.</p>
+            </article>
+
+            <article class="card">
+              <div class="card-head">
+                <h3>Node sensor di <span id="nodeTableDistrict">Tambaksari</span></h3>
+                <span class="soft-tag" id="nodeTableCount">5 node</span>
               </div>
               <table class="data-table node-table">
                 <thead><tr><th>Node</th><th>Lokasi</th><th>Baterai</th><th>Status</th></tr></thead>
-                <tbody>
+                <tbody id="nodeTableBody">
                   <tr><td><span class="node-id">T-01</span></td><td>Taman</td><td><span class="batt"><span>88%</span><i><b style="width:88%"></b></i></span></td><td><span class="pill p-g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.2 2.5 2.5 4.9-5.2"/></svg>Online</span></td></tr>
                   <tr><td><span class="node-id">T-02</span></td><td>Tiang jalan</td><td><span class="batt"><span>74%</span><i><b style="width:74%"></b></i></span></td><td><span class="pill p-g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.2 2.5 2.5 4.9-5.2"/></svg>Online</span></td></tr>
                   <tr><td><span class="node-id">T-03</span></td><td>Tiang jalan</td><td><span class="batt"><span>91%</span><i><b style="width:91%"></b></i></span></td><td><span class="pill p-g"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8.3 12.2 2.5 2.5 4.9-5.2"/></svg>Online</span></td></tr>
@@ -737,18 +836,6 @@
                 </tbody>
               </table>
               <p class="note">Data dikirim tiap 15 menit; pembaruan terakhir ditampilkan pada setiap node.</p>
-            </article>
-
-            <article class="card">
-              <div class="card-head">
-                <h3>Lapisan peta</h3>
-                <span class="soft-tag">Tampilan</span>
-              </div>
-              <div class="layer-list">
-                <label class="layer-item"><input type="checkbox" checked><span class="check-ui" aria-hidden="true"></span><span class="layer-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14 14.8V5a2 2 0 1 0-4 0v9.8a4 4 0 1 0 4 0Z"/></svg></span><span>Humidex per titik</span></label>
-                <label class="layer-item"><input type="checkbox" checked><span class="check-ui" aria-hidden="true"></span><span class="layer-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19C7 9 13 5 20 4c0 8-4 14-13 14"/><path d="M5 19c2-5 5-8 9-10"/></svg></span><span>NDVI / persentase RTH (Sentinel-2, bulanan)</span></label>
-                <label class="layer-item"><input type="checkbox"><span class="check-ui" aria-hidden="true"></span><span class="layer-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span>Kepadatan penduduk per kecamatan</span></label>
-              </div>
             </article>
           </div>
         </div>
@@ -986,5 +1073,8 @@ Authorization: Bearer &lt;token&gt;   (TLS 1.2+)
 
 <script src="assets/js/app.js" defer></script>
 <script src="assets/js/latar.js" defer></script>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" defer></script>
+<script src="surabaya-district-boundaries.js" defer></script>
+<script src="assets/js/peta.js" defer></script>
 </body>
 </html>
